@@ -1,0 +1,181 @@
+/* ------------------------------------------------------------------- */
+/* GLOBAL STYLES & TYPOGRAPHY */
+/* ------------------------------------------------------------------- */
+:root {
+    --color-primary: #1E3A8A; /* Dark Blue */
+    --color-secondary: #FBBF24; /* Amber/Yellow (Construction Theme Accent) */
+    --color-text: #374151; /* Dark Gray for main text */
+    --color-light-bg: #F9FAFB; /* Off-White for background */
+    --color-border: #E5E7EB;
+    --color-success: #10B981; /* Green */
+    --color-error: #EF4444;   /* Red */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-light-bg);
+    color: var(--color-text);
+}
+
+h1, h2, h3 {
+    color: var(--color-primary);
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+
+main {
+    padding: 20px 40px;
+    min-height: 80vh; /* Ensure content area is substantial */
+}
+
+/* ------------------------------------------------------------------- */
+/* HEADER & NAVIGATION */
+/* ------------------------------------------------------------------- */
+header {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 15px 40px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+header h1 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+nav a {
+    color: var(--color-secondary); /* Accent color for navigation links */
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    font-weight: 500;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ------------------------------------------------------------------- */
+/* LINKS & BUTTONS */
+/* ------------------------------------------------------------------- */
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button[type="submit"] {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: var(--shadow-sm);
+}
+
+button[type="submit"]:hover {
+    background-color: #104e7c; /* Slightly darker blue */
+    transform: translateY(-1px);
+}
+
+/* ------------------------------------------------------------------- */
+/* FORM STYLING (for New Estimate page) */
+/* ------------------------------------------------------------------- */
+form p {
+    margin-bottom: 15px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3); /* Soft yellow focus ring */
+    outline: none;
+}
+
+/* ------------------------------------------------------------------- */
+/* TABLES (for Job List, etc.) */
+/* ------------------------------------------------------------------- */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 15px;
+    background-color: white;
+    box-shadow: var(--shadow-sm);
+    border-radius: 8px;
+    overflow: hidden; /* Ensures rounded corners cut off borders */
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+th {
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: var(--color-light-bg); /* Zebra striping */
+}
+
+tr:hover {
+    background-color: #E0E7FF; /* Light blue highlight on hover */
+}
+
+/* Status Colors - If you use classes like .status-completed, etc. */
+.status-completed { color: var(--color-success); font-weight: 600; }
+.status-pending { color: var(--color-secondary); font-weight: 600; }
+.status-cancelled { color: var(--color-error); font-weight: 600; }
+.status-ongoing { color: var(--color-primary); font-weight: 600; }
+
+
+/* ------------------------------------------------------------------- */
+/* FOOTER */
+/* ------------------------------------------------------------------- */
+footer {
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid var(--color-border);
+    color: #6B7280; /* Medium gray */
+    font-size: 0.8rem;
+    margin-top: 30px;
+}

@@ -1,0 +1,11 @@
+{% extends "../base.html" %}
+{% block content %}
+<h2>Invoices</h2>
+<ul>
+  {% for inv in invoices %}
+    <li><a href="{% url 'core:invoice_detail' inv.pk %}">{{ inv.invoice_number }}</a> — {{ inv.total_amount }} — {% if inv.paid %}Paid{% else %}Unpaid{% endif %}</li>
+  {% empty %}
+    <li>No invoices.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

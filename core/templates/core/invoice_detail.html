@@ -1,0 +1,9 @@
+{% extends "../base.html" %}
+{% block content %}
+<h2>Invoice {{ object.invoice_number }}</h2>
+<p>Job: {{ object.job }}</p>
+<p>Issued: {{ object.issued_at }}</p>
+<p>Due: {{ object.due_date }}</p>
+<p>Total: {{ object.total_amount }}</p>
+<p>Status: {% if object.paid %}Paid{% else %}Unpaid{% endif %}</p>
+{% endblock %}

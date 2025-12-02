@@ -1,0 +1,11 @@
+{% extends "../base.html" %}
+{% block content %}
+<h2>Customers</h2>
+<ul>
+  {% for c in customers %}
+    <li><a href="{% url 'core:customer_detail' c.pk %}">{{ c.name }}</a> — {{ c.email }}</li>
+  {% empty %}
+    <li>No customers yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

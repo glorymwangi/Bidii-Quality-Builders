@@ -1,0 +1,31 @@
+ {% extends "../base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<ul>
+  <li>Customers: {{ num_customers }}</li>
+  <li>Estimates: {{ num_estimates }}</li>
+  <li>Jobs: {{ num_jobs }}</li>
+  <li>Unpaid invoices: {{ num_unpaid_invoices }}</li>
+</ul>
+<h3>Jobs by status</h3>
+<div class="chart-container" style="width: 400px; height: 400px;"> 
+    <canvas id="statusChart"></canvas>
+</div>
+
+<canvas id="statusChart" width="400" height="400"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const data = {{ jobs_by_status_json|safe }};
+  new Chart(document.getElementById('statusChart'), {
+    type: 'pie',
+    data: {
+      labels: data.map(item => item.status),
+      datasets: [{
+        data: data.map(item => item.count)
+      }]
+    }
+    
+  });
+</script>
+{% endblock %}
